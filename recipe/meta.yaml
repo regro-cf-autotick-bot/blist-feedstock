@@ -5,7 +5,7 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/b/blist/blist-{{ version }}.tar.gz
+  url: https://pypi.org/packages/source/b/blist/blist-{{ version }}.tar.gz
   sha256: 3a12c450b001bdf895b30ae818d4d6d3f1552096b8c995f0fe0c74bef04d1fc3
   patches:
     - patches/0001-remove-obsolete-if-guards-that-confuse-MSVC.patch
@@ -14,12 +14,13 @@ source:
     - patches/0004-compatibility-with-PEP-620.patch
 
 build:
-  number: 2
+  number: 3
   script: "{{ PYTHON }} -m pip install . -vv"
 
 requirements:
   build:
     - {{ compiler('c') }}
+    - {{ stdlib("c") }}
   host:
     - python
     - pip
